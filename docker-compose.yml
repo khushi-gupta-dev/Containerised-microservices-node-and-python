@@ -45,3 +45,46 @@ services:
 
 
 # docker compose up -d      // run all containers in detached mode  like -dit
+
+
+
+
+# commands for PowerShell
+
+
+# A. Create the Docker network (only once)
+# docker network create microservice-network
+
+
+# B. Python Service
+
+# cd .\Python-Service
+# docker build -t python-app .
+# docker run -it --init --name python_service --network microservice-network -p 3005:3005 -v "$(pwd):/developer/pythonproject/flask-app" python-app:latest
+
+
+
+# C. API Gateway
+
+# cd .\API_Gateway_Flights
+# docker build -t api-gateway .
+# docker run -dit --init --name api_gateway1 --network microservice-network -p 3000:5000 -v "$(pwd):/developer/nodejs/api-gateway" -v api-gateway-node-modules:/developer/nodejs/api-gateway/node_modules api-gateway:latest 
+
+
+
+
+# D. Flights Service
+
+# cd .\Flights-Service
+# docker build -t flights-service .
+# docker run -it --init --name flights_service --network microservice-network  -p 3001:3001 -v "$(pwd):/developer/nodejs/flights-service" -v flights-service-node-modules:/developer/nodejs/flights-service/node_modules flights-service:latest
+
+
+
+
+
+#E. Booking Service
+
+# cd .\Flight-Booking-Service
+# docker build -t booking-service .
+#  docker run -it --init --name booking_service --network microservice-network  -p 3002:4000 -v "$(pwd):/developer/nodejs/booking-service" -v booking-service-node-modules:/developer/nodejs/booking-service/node_modules booking-service:latest

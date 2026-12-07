@@ -25,8 +25,8 @@ app.get("/", (req, res) => {
 });
 
 
-app.get("/callingFlightsService", async (req, res) => {
-  const response = await axios.get("http://flights_service:3001")
+app.get("/callingFakeStore", async (req, res) => {
+  const response = await axios.get("https://fakestoreapi.com/products/1")
   console.log("response from flight service", response.data);
   return res.json({message:response.data})
 })
