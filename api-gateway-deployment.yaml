@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml
+    kompose.service.type: LoadBalancer
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: api-gateway
+  name: api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: api-gateway
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml
+        kompose.service.type: LoadBalancer
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: api-gateway
+    spec:
+      containers:
+        - image: khushig05/containerised-microservices-api_gateway
+          name: api-gateway
+          ports:
+            - containerPort: 5000
+              protocol: TCP
+      restartPolicy: Always

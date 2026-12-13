@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml
+    kompose.service.type: LoadBalancer
+    kompose.version: 1.39.0 (f90c0f540)
+  labels:
+    io.kompose.service: flights-service
+  name: flights-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: flights-service
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml
+        kompose.service.type: LoadBalancer
+        kompose.version: 1.39.0 (f90c0f540)
+      labels:
+        io.kompose.service: flights-service
+    spec:
+      containers:
+        - image: khushig05/containerised-microservices-flights_service
+          name: flights-service
+          ports:
+            - containerPort: 3001
+              protocol: TCP
+      restartPolicy: Always

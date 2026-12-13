@@ -10,39 +10,40 @@ volumes:
 services:
   api_gateway:
     build: ./API_Gateway_Flights
+    image: khushig05/containerised-microservices-api_gateway
     networks:
       - micro-net
     ports:
       - "3000:5000"
-    volumes:
-      - ./API_Gateway_Flights:/Desktop/nodejs/api-gateway
-      - api-gateway-node-modules:/Desktop/nodejs/api-gateway/node_modules
+    labels:
+      kompose.service.type: LoadBalancer
   python_service:
     build: ./python-project
+    image: khushig05/containerised-microservices-python_service
     networks:
       - micro-net
     ports:
       - "3005:3005"
+    labels:
+      kompose.service.type: LoadBalancer
   flights_service:
     build: ./Flights-Service
+    image: khushig05/containerised-microservices-flights_service
     networks:
       - micro-net
     ports:
       - "3001:3001"
-    volumes:
-      - ./Flights-Service:/Desktop/nodejs/flights-service
-      - flights-service-node-modules:/Desktop/nodejs/flights-service/node_modules
+    labels:
+      kompose.service.type: LoadBalancer
   booking_service:
     build: ./Flight-Booking-Service
+    image: khushig05/containerised-microservices-booking_service
     networks:
       - micro-net
     ports:
       - "3002:4000"
-    volumes:
-      - ./Flight-Booking-Service:/Desktop/nodejs/flight-booking
-      - booking-service-node-modules:/Desktop/nodejs/flight-booking/node_modules
-
-
+    labels:
+      kompose.service.type: LoadBalancer
 
 # docker compose up -d      // run all containers in detached mode  like -dit
 
